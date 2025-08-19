@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center">
+  <h1>Welcome to Fitness Log Tracker 🏋️‍♂️</h1>
+  <p class="lead">Track your workouts, stay consistent, and reach your goals.</p>
+  {% if not session.get("user_id") %}
+    <a href="{{ url_for('login') }}" class="btn btn-primary">Login</a>
+    <a href="{{ url_for('register') }}" class="btn btn-success">Register</a>
+  {% else %}
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Go to Dashboard</a>
+  {% endif %}
+</div>
+{% endblock %}
